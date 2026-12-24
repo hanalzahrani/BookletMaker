@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظم الكتيّب الذكي — Booklet Maker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1 id="appTitle">منظم الكتيّب الذكي (Booklet Maker)</h1>
+      <p id="appSubtitle">تنسيق عرضي A4، خط 16pt، ترتيب دفتر تلقائي، وطباعة على وجهين</p>
+    </div>
+    <div class="header-actions">
+      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
+      <button class="btn-secondary" id="btnPrintFront" onclick="printPart('front')">طباعة الجزء 1 (الأمام)</button>
+      <button class="btn-primary" id="btnPrintBack" onclick="printPart('back')">طباعة الجزء 2 (الخلف)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2 id="settingsTitle">إعدادات النص والكتيّب</h2>
+      <label for="bookText" id="lblBookText">النص المراد تحويله إلى كتيّب</label>
+      <textarea id="bookText" placeholder="الصقي النص هنا..."></textarea>
+
+      <div class="row-2">
+        <div>
+          <label for="fontSize" id="lblFontSize">مقاس الخط (pt)</label>
+          <input type="number" id="fontSize" value="16" min="12" max="24" />
+        </div>
+        <div>
+          <label for="charsPerPage" id="lblCharsPerPage">أحرف تقريبية لكل صفحة</label>
+          <input type="number" id="charsPerPage" value="280" min="120" max="700" />
+        </div>
+      </div>
+
+      <label for="flipMode" id="lblFlipMode">اتجاه قلب الورق للجزء الثاني</label>
+      <select id="flipMode">
+        <option value="normal" id="optNormal">ترتيب قياسي (مناسب لأغلب الطابعات)</option>
+        <option value="reverse" id="optReverse">عكس ترتيب الأوراق الخلفية</option>
+      </select>
+
+      <div class="actions">
+        <button class="btn-primary" id="btnUpdate" onclick="renderBooklet()">تحديث الكتيّب</button>
+        <button class="btn-secondary" id="btnClear" onclick="clearText()">مسح النص</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button id="tab-all" class="tab-btn active" onclick="switchTab('all')">كل الأوراق</button>
+        <button id="tab-front" class="tab-btn" onclick="switchTab('front')">الجزء 1: الوجه الأمامي</button>
+        <button id="tab-back" class="tab-btn" onclick="switchTab('back')">الجزء 2: الوجه الخلفي</button>
+      </div>
+
+      <div class="stats" id="statsBar"></div>
+      <div class="sheets-preview" id="previewArea"></div>
+
+      <div class="guide-box" id="guideBox"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
