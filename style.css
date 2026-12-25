@@ -217,4 +217,146 @@ button {
 .sheet-meta {
   display: flex;
   justify-content: space-between;
-  font-size:
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.sheet-spread {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px dashed var(--accent);
+  min-height: 250px;
+  background: var(--paper-bg);
+}
+
+.half-page {
+  padding: 16px;
+  overflow: hidden;
+  position: relative;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: start;
+  unicode-bidi: plaintext;
+}
+
+[dir="rtl"] .half-page,
+[dir="rtl"] textarea {
+  text-align: right;
+}
+
+[dir="ltr"] .half-page,
+[dir="ltr"] textarea {
+  text-align: left;
+}
+
+.sheet-spread .half-page:first-child {
+  border-right: 1px dashed var(--accent);
+}
+
+/* معاينة الورقة الطولية على الشاشة */
+body.paper-portrait .sheet-spread {
+  grid-template-columns: 1fr;
+  min-height: 360px;
+}
+
+body.paper-portrait .half-page {
+  min-height: 180px;
+}
+
+body.paper-portrait .sheet-spread .half-page:first-child {
+  border-right: none;
+  border-bottom: 1px dashed var(--accent);
+}
+
+.page-num {
+  position: absolute;
+  bottom: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+[dir="rtl"] .page-num {
+  left: 10px;
+}
+
+[dir="ltr"] .page-num {
+  right: 10px;
+}
+
+.guide-box {
+  margin-top: 16px;
+  background: var(--bg-subtle);
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+[dir="rtl"] .guide-box {
+  border-right: 4px solid var(--primary);
+}
+
+[dir="ltr"] .guide-box {
+  border-left: 4px solid var(--primary);
+}
+
+/* إعدادات الطباعة المقسمة (الجزء الأول / الثاني) */
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .app-header, .panel:first-child, .tabs, .stats, .guide-box, .sheet-meta {
+    display: none !important;
+  }
+  .container {
+    display: block;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+  .panel {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .sheet-card {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet-card:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .sheet-spread {
+    direction: ltr;
+    border: none;
+  }
+  body.paper-landscape .sheet-spread {
+    width: 297mm;
+    height: 210mm;
+    grid-template-columns: 1fr 1fr;
+  }
+  body.paper-portrait .sheet-spread {
+    width: 210mm;
+    height: 297mm;
+    grid-template-columns: 1fr;
+  }
+  .half-page {
+    overflow: visible;
+    padding: 14mm 12mm;
+    line-height: 1.6;
+  }
+  body.print-mode-front .sheet-card[data-side="back"] {
+    display: none !important;
+  }
+  body.print-mode-back .sheet-card[data-side="front"] {
+    display: none !important;
+  }
+}
