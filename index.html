@@ -4,13 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منظم الكتيّب الذكي — Booklet Maker</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=31" />
 </head>
 <body>
   <header class="app-header">
-    <div>
-      <h1 id="appTitle">منظم الكتيّب الذكي (Booklet Maker)</h1>
-      <p id="appSubtitle">تنسيق عرضي A4، خط 16pt، ترتيب دفتر تلقائي، وطباعة على وجهين</p>
+    <div class="brand-wrap">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="18" height="16" rx="3" fill="#F5EFE6" stroke="#23314A" stroke-width="2" />
+          <line x1="12" y1="4" x2="12" y2="20" stroke="#DB8084" stroke-width="2.2" stroke-dasharray="2 2" />
+          <circle cx="18" cy="7" r="2.5" fill="#E4A93C" />
+        </svg>
+      </span>
+      <div>
+        <h1 id="appTitle">منظم الكتيّب الذكي (Booklet Maker)</h1>
+        <p id="appSubtitle">تنسيق عرضي A4، خط 16pt، ترتيب دفتر تلقائي، وطباعة على وجهين</p>
+      </div>
     </div>
     <div class="header-actions">
       <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
@@ -61,26 +70,42 @@
         <button id="tab-back" class="tab-btn" onclick="switchTab('back')">الجزء 2: الوجه الخلفي</button>
       </div>
 
-      <div class="sticker-strip" aria-hidden="true">
-        <span class="sticker-badge">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M12 20V11M12 14C8 14 5 11 5 7c4 0 7 3 7 7Zm0-2c4 0 7-3 7-7-4 0-7 3-7 7Z" stroke="#262320" stroke-width="2" fill="#4d6a47"/>
-          </svg>
-          Desk Study
-        </span>
-        <span class="sticker-badge">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <rect x="4" y="5" width="16" height="14" rx="2" fill="#e2b14c" stroke="#262320" stroke-width="2"/>
-            <path d="M8 10h8M8 14h5" stroke="#262320" stroke-width="2"/>
-          </svg>
-          Notes
-        </span>
-        <span class="sticker-badge">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M5 9h12v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Zm12 1h2a2 2 0 1 1 0 4h-2" fill="#f3c59b" stroke="#262320" stroke-width="2"/>
-          </svg>
-          Coffee Break
-        </span>
+      <div class="visual-toolbar">
+        <div class="sticker-strip" aria-hidden="true">
+          <span class="sticker-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 20V11M12 14C8 14 5 11 5 7c4 0 7 3 7 7Zm0-2c4 0 7-3 7-7-4 0-7 3-7 7Z" stroke="#23314A" stroke-width="2" fill="#8FA1B1" />
+            </svg>
+            Desk Study
+          </span>
+          <span class="sticker-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="14" rx="2" fill="#E4A93C" stroke="#23314A" stroke-width="2" />
+              <path d="M8 10h8M8 14h5" stroke="#23314A" stroke-width="2" />
+            </svg>
+            Notes
+          </span>
+          <span class="sticker-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M5 9h12v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Zm12 1h2a2 2 0 1 1 0 4h-2" fill="#DB8084" stroke="#23314A" stroke-width="2" />
+            </svg>
+            Coffee Break
+          </span>
+          <span class="sticker-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l2.4 5.2L20 9l-4 3.9.9 5.6L12 15.8 7.1 18.5 8 12.9 4 9l5.6-.8L12 3Z" fill="#F5EFE6" stroke="#23314A" stroke-width="1.8" />
+            </svg>
+            Clean Print
+          </span>
+        </div>
+
+        <div class="palette-ratio" title="40% أبيض + توزيع اللوحة" aria-hidden="true">
+          <span style="flex: 40; background: #FFFFFF;"></span>
+          <span style="flex: 15; background: #DB8084;"></span>
+          <span style="flex: 15; background: #23314A;"></span>
+          <span style="flex: 15; background: #8FA1B1;"></span>
+          <span style="flex: 15; background: #E4A93C;"></span>
+        </div>
       </div>
 
       <div class="stats" id="statsBar"></div>
@@ -90,6 +115,6 @@
     </section>
   </main>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=31" defer></script>
 </body>
 </html>
