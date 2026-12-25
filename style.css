@@ -1,19 +1,22 @@
 /* =========================================
-   لوحة الألوان — مستوحاة من صورة الدفتر
+   لوحة الألوان — مستوحاة من ملصقات المكتب
    ========================================= */
 :root {
-  --bg-app: #f5f2ed;          /* خلفية الصفحة الرئيسية */
-  --bg-surface: #fcfaf6;      /* خلفية البطاقات واللوحات */
-  --bg-subtle: #efe9dc;       /* خلفية ثانوية هادئة */
-  --primary: #6b442a;         /* اللون الأساسي (بني غلاف الكتيّب) */
-  --primary-hover: #4e301c;   /* لون التحويم للزر الأساسي */
-  --primary-soft: #f3e4be;    /* خلفية خفيفة للشارات والحدود */
-  --accent: #e6be6a;          /* لون ثانوي (أصفر خردلي) */
-  --text-main: #2a2420;       /* لون النص الرئيسي (فحمي داكن) */
-  --text-muted: #6c5d52;      /* لون النصوص الثانوية */
-  --border: #cbb99f;          /* لون الحدود */
-  --paper-bg: #fbf7ee;        /* خلفية ورقة الطباعة */
-  --paper-shadow: 0 12px 0 #8a5a36, 0 18px 28px rgba(42, 36, 32, 0.16);
+  --bg-app: #f4efe8;          /* خلفية دافئة */
+  --bg-surface: #fcfaf6;      /* خلفية اللوحات */
+  --bg-subtle: #efe7da;       /* خلفية ثانوية */
+  --primary: #4d6a47;         /* أخضر نباتي/زيتوني */
+  --primary-hover: #3b5336;   /* تحويم الأخضر */
+  --gold: #e2b14c;            /* ذهبي/خردلي */
+  --mocha: #8c5d3c;           /* موكا/قهوة */
+  --peach: #f3c59b;           /* مشمشي/وردي دافئ */
+  --primary-soft: #f7e6c4;    /* أصفر كريمي للشارات */
+  --accent: #e2b14c;          /* حد التمييز */
+  --text-main: #262320;       /* فحمي للنصوص */
+  --text-muted: #665b52;      /* رمادي دافئ */
+  --border: #cbb99f;          /* حدود ناعمة */
+  --paper-bg: #fbf8f2;        /* لون ورق الكتيّب */
+  --paper-shadow: 0 10px 0 var(--mocha), 0 18px 28px rgba(38, 35, 32, 0.16);
 }
 
 * {
@@ -23,21 +26,25 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-  background: var(--bg-app);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(243, 197, 155, 0.35), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(226, 177, 76, 0.25), transparent 36%),
+    radial-gradient(circle at 82% 88%, rgba(77, 106, 71, 0.16), transparent 40%),
+    var(--bg-app);
   color: var(--text-main);
   line-height: 1.65;
 }
 
 .app-header {
-  background: var(--primary);
-  color: #fbf7ee;
+  background: linear-gradient(135deg, var(--primary) 0%, #374d33 55%, var(--mocha) 100%);
+  color: #fbf8f2;
   padding: 18px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 4px solid var(--accent);
+  border-bottom: 4px solid var(--gold);
 }
 
 .app-header h1 {
@@ -48,7 +55,7 @@ body {
 .app-header p {
   margin: 2px 0 0;
   font-size: 0.9rem;
-  opacity: 0.92;
+  color: var(--peach);
 }
 
 .header-actions {
@@ -59,9 +66,9 @@ body {
 }
 
 .lang-btn {
-  background: rgba(251, 247, 238, 0.16);
-  color: #fbf7ee;
-  border: 1.5px solid var(--accent);
+  background: rgba(251, 248, 242, 0.16);
+  color: #fbf8f2;
+  border: 1.5px solid var(--gold);
   border-radius: 10px;
   padding: 9px 14px;
   font-size: 0.9rem;
@@ -70,7 +77,7 @@ body {
 }
 
 .lang-btn:hover {
-  background: rgba(230, 190, 106, 0.28);
+  background: rgba(226, 177, 76, 0.3);
 }
 
 .container {
@@ -92,9 +99,9 @@ body {
 .panel {
   background: var(--bg-surface);
   border: 2px solid var(--text-main);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 18px;
-  box-shadow: 0 6px 0 var(--border);
+  box-shadow: 0 6px 0 var(--peach);
 }
 
 .panel h2 {
@@ -152,7 +159,7 @@ button {
 
 .btn-primary {
   background: var(--primary);
-  color: #fbf7ee;
+  color: #fbf8f2;
 }
 
 .btn-primary:hover {
@@ -160,7 +167,7 @@ button {
 }
 
 .btn-secondary {
-  background: var(--primary-soft);
+  background: var(--gold);
   color: var(--text-main);
 }
 
@@ -177,7 +184,7 @@ button {
 }
 
 .tab-btn.active {
-  background: var(--accent);
+  background: var(--peach);
   color: var(--text-main);
 }
 
@@ -198,17 +205,41 @@ button {
   font-weight: 600;
 }
 
+.sticker-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sticker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--text-main);
+  background: #fbf8f2;
+  box-shadow: 0 3px 0 var(--mocha);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sticker-badge:nth-child(2) { background: var(--primary-soft); box-shadow: 0 3px 0 var(--gold); }
+.sticker-badge:nth-child(3) { background: #fbe4d2; box-shadow: 0 3px 0 var(--primary); }
+
 .sheets-preview {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-/* غلاف الكتيّب الكرتوني حول الورقة في المعاينة */
+/* غلاف الكتيّب بروح الملصقات */
 .sheet-card {
-  background: #8a5a36;
+  background: linear-gradient(180deg, var(--mocha) 0%, #6d472d 100%);
   border: 2.5px solid var(--text-main);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 12px 14px 16px;
   box-shadow: 0 8px 0 var(--text-main);
 }
@@ -217,7 +248,7 @@ button {
   display: flex;
   justify-content: space-between;
   font-size: 0.82rem;
-  color: #fbf7ee;
+  color: #fbf8f2;
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -229,16 +260,16 @@ button {
   grid-template-columns: 1fr 1fr;
   gap: 0;
   border: 2px solid var(--text-main);
-  border-radius: 8px;
+  border-radius: 10px;
   min-height: 270px;
   background: repeating-linear-gradient(
     to bottom,
     var(--paper-bg) 0 28px,
-    rgba(107, 68, 42, 0.14) 28px 29px
+    rgba(77, 106, 71, 0.14) 28px 29px
   );
 }
 
-/* العمود الداكن للسلك في المنتصف */
+/* العمود الداكن للسلك */
 .sheet-spread::before {
   content: "";
   position: absolute;
@@ -253,7 +284,7 @@ button {
   z-index: 2;
 }
 
-/* حلقات السلك الحلزونية (Wire-O) */
+/* حلقات السلك الحلزونية */
 .sheet-spread::after {
   content: "";
   position: absolute;
@@ -265,7 +296,7 @@ button {
   background: repeating-linear-gradient(
     to bottom,
     transparent 0 12px,
-    var(--primary) 12px 18px,
+    var(--gold) 12px 18px,
     var(--text-main) 18px 20px,
     transparent 20px 34px
   );
@@ -275,7 +306,7 @@ button {
 }
 
 .half-page {
-  padding: 18px 28px 30px;
+  padding: 18px 28px 32px;
   overflow: hidden;
   position: relative;
   white-space: pre-wrap;
@@ -298,7 +329,7 @@ button {
   border-right: 2px solid var(--text-main);
 }
 
-/* معاينة الورقة الطولية على الشاشة */
+/* معاينة الورقة الطولية */
 body.paper-portrait .sheet-spread {
   grid-template-columns: 1fr;
   min-height: 360px;
@@ -324,19 +355,14 @@ body.paper-portrait .sheet-spread .half-page:first-child {
   font-size: 11px;
   font-weight: 700;
   color: var(--text-main);
-  background: var(--primary-soft);
+  background: var(--peach);
   border: 1px solid var(--text-main);
   border-radius: 6px;
   padding: 1px 7px;
 }
 
-[dir="rtl"] .page-num {
-  left: 12px;
-}
-
-[dir="ltr"] .page-num {
-  right: 12px;
-}
+[dir="rtl"] .page-num { left: 12px; }
+[dir="ltr"] .page-num { right: 12px; }
 
 .guide-box {
   margin-top: 16px;
@@ -347,79 +373,27 @@ body.paper-portrait .sheet-spread .half-page:first-child {
   font-size: 0.9rem;
 }
 
-[dir="rtl"] .guide-box {
-  border-right: 6px solid var(--primary);
-}
+[dir="rtl"] .guide-box { border-right: 6px solid var(--primary); }
+[dir="ltr"] .guide-box { border-left: 6px solid var(--primary); }
 
-[dir="ltr"] .guide-box {
-  border-left: 6px solid var(--primary);
-}
-
-/* إعدادات الطباعة المقسمة (الجزء الأول / الثاني) */
 @media print {
-  body {
-    background: #ffffff;
-  }
-  .app-header, .panel:first-child, .tabs, .stats, .guide-box, .sheet-meta {
+  body { background: #ffffff; }
+  .app-header, .panel:first-child, .tabs, .stats, .sticker-strip, .guide-box, .sheet-meta {
     display: none !important;
   }
-  .container {
-    display: block;
-    margin: 0;
-    padding: 0;
-    max-width: none;
-  }
-  .panel {
-    border: none;
-    box-shadow: none;
-    padding: 0;
-  }
+  .container { display: block; margin: 0; padding: 0; max-width: none; }
+  .panel { border: none; box-shadow: none; padding: 0; }
   .sheet-card {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    box-shadow: none;
-    border: none;
-    background: #ffffff;
-    page-break-after: always;
-    break-after: page;
+    width: 100%; margin: 0; padding: 0; box-shadow: none; border: none; background: #ffffff;
+    page-break-after: always; break-after: page;
   }
-  .sheet-card:last-child {
-    page-break-after: auto;
-    break-after: auto;
-  }
-  .sheet-spread {
-    direction: ltr;
-    border: none;
-    background: #ffffff;
-  }
-  .sheet-spread::before,
-  .sheet-spread::after {
-    display: none !important;
-  }
-  body.paper-landscape .sheet-spread {
-    width: 297mm;
-    height: 210mm;
-    grid-template-columns: 1fr 1fr;
-  }
-  body.paper-portrait .sheet-spread {
-    width: 210mm;
-    height: 297mm;
-    grid-template-columns: 1fr;
-  }
-  .half-page {
-    overflow: visible;
-    padding: 14mm 12mm;
-    line-height: 1.6;
-  }
-  .page-num {
-    background: transparent;
-    border: none;
-  }
-  body.print-mode-front .sheet-card[data-side="back"] {
-    display: none !important;
-  }
-  body.print-mode-back .sheet-card[data-side="front"] {
-    display: none !important;
-  }
+  .sheet-card:last-child { page-break-after: auto; break-after: auto; }
+  .sheet-spread { direction: ltr; border: none; background: #ffffff; }
+  .sheet-spread::before, .sheet-spread::after { display: none !important; }
+  body.paper-landscape .sheet-spread { width: 297mm; height: 210mm; grid-template-columns: 1fr 1fr; }
+  body.paper-portrait .sheet-spread { width: 210mm; height: 297mm; grid-template-columns: 1fr; }
+  .half-page { overflow: visible; padding: 14mm 12mm; line-height: 1.6; }
+  .page-num { background: transparent; border: none; }
+  body.print-mode-front .sheet-card[data-side="back"] { display: none !important; }
+  body.print-mode-back .sheet-card[data-side="front"] { display: none !important; }
 }
