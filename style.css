@@ -223,6 +223,7 @@ button {
 }
 
 .sheet-spread {
+  position: relative;
   direction: ltr;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -232,8 +233,46 @@ button {
   background: var(--paper-bg);
 }
 
+/* شكل السلك في المنتصف للمعاينة فقط */
+.sheet-spread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 10px,
+    #263238 10px 14px,
+    transparent 14px 24px
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* حلقات السلك فوق الخط */
+.sheet-spread::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 26px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 8px,
+    rgba(15, 92, 110, 0.22) 8px 16px,
+    transparent 16px 24px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
 .half-page {
-  padding: 16px;
+  padding: 16px 22px 24px;
   overflow: hidden;
   position: relative;
   white-space: pre-wrap;
@@ -260,6 +299,11 @@ button {
 body.paper-portrait .sheet-spread {
   grid-template-columns: 1fr;
   min-height: 360px;
+}
+
+body.paper-portrait .sheet-spread::before,
+body.paper-portrait .sheet-spread::after {
+  display: none;
 }
 
 body.paper-portrait .half-page {
@@ -337,6 +381,10 @@ body.paper-portrait .sheet-spread .half-page:first-child {
   .sheet-spread {
     direction: ltr;
     border: none;
+  }
+  .sheet-spread::before,
+  .sheet-spread::after {
+    display: none !important;
   }
   body.paper-landscape .sheet-spread {
     width: 297mm;
