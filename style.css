@@ -1,25 +1,25 @@
 /* =========================================
-   لوحة الألوان — أبيض سائد + ألوان اللوحة
+   لوحة الألوان — نفس توزيع اللقطة + ألوانك
    ========================================= */
 :root {
   --rose: #DB8084;            /* وردي مرجاني */
   --navy: #23314A;            /* كحلي داكن */
   --slate: #8FA1B1;           /* أزرق رمادي هادئ */
   --gold: #E4A93C;            /* ذهبي دافئ */
-  --cream: #F5EFE6;           /* كريمي خفيف */
+  --cream: #F5EFE6;           /* كريمي هادئ */
 
-  --bg-app: #FFFFFF;          /* اللون الأبيض السائد للصفحة */
-  --bg-surface: #FFFFFF;      /* أبيض للبطاقات واللوحات */
-  --bg-subtle: #F5EFE6;       /* لمسة كريمية خفيفة */
-  --primary: var(--navy);
-  --primary-hover: #182233;
-  --primary-soft: #F5EFE6;
-  --accent: var(--rose);
-  --text-main: var(--navy);
-  --text-muted: #5A6878;
-  --border: #D6DFE7;
-  --paper-bg: #FFFFFF;        /* ورق الكتيّب أبيض نقي */
-  --paper-shadow: 0 8px 24px rgba(35, 49, 74, 0.08);
+  --bg-app: #F5EFE6;          /* خلفية الصفحة الرئيسية */
+  --bg-surface: #FFFFFF;      /* خلفية البطاقات واللوحات */
+  --bg-subtle: #F9F6F1;       /* خلفية ثانوية هادئة */
+  --primary: var(--navy);     /* اللون الأساسي (كحلي) */
+  --primary-hover: #182233;   /* تحويم الأساسي */
+  --primary-soft: #EEF2F6;    /* خلفية الشارات */
+  --accent: var(--rose);      /* لون التأكيد */
+  --text-main: var(--navy);     /* النص الرئيسي */
+  --text-muted: #5A6878;      /* النص الثانوي */
+  --border: #D4DCE3;          /* حدود ناعمة */
+  --paper-bg: #FFFFFF;        /* ورقة الكتيّب بيضاء غير مسطّرة */
+  --paper-shadow: 0 10px 28px rgba(35, 49, 74, 0.12);
 }
 
 * {
@@ -34,29 +34,28 @@ body {
   line-height: 1.65;
 }
 
+/* الهيدر الداكن بنفس التوزيع */
 .app-header {
-  background: #FFFFFF;
-  color: var(--navy);
+  background: var(--primary);
+  color: #FFFFFF;
   padding: 18px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 3px solid var(--rose);
-  box-shadow: 0 2px 10px rgba(35, 49, 74, 0.05);
+  border-bottom: 4px solid var(--rose);
 }
 
 .app-header h1 {
   margin: 0;
   font-size: 1.35rem;
-  color: var(--navy);
 }
 
 .app-header p {
   margin: 2px 0 0;
   font-size: 0.9rem;
-  color: var(--text-muted);
+  opacity: 0.92;
 }
 
 .header-actions {
@@ -67,9 +66,9 @@ body {
 }
 
 .lang-btn {
-  background: #FFFFFF;
-  color: var(--navy);
-  border: 1.5px solid var(--slate);
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 10px;
   padding: 9px 14px;
   font-size: 0.9rem;
@@ -78,7 +77,7 @@ body {
 }
 
 .lang-btn:hover {
-  background: var(--cream);
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .container {
@@ -99,16 +98,16 @@ body {
 
 .panel {
   background: var(--bg-surface);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 18px;
-  box-shadow: 0 4px 16px rgba(35, 49, 74, 0.04);
+  box-shadow: 0 4px 16px rgba(35, 49, 74, 0.05);
 }
 
 .panel h2 {
   margin: 0 0 12px;
   font-size: 1.05rem;
-  color: var(--navy);
+  color: var(--primary);
 }
 
 label {
@@ -116,17 +115,17 @@ label {
   font-size: 0.9rem;
   font-weight: 600;
   margin: 10px 0 6px;
-  color: var(--navy);
+  color: var(--text-main);
 }
 
 textarea, input[type="number"], select {
   width: 100%;
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 0.95rem;
-  background: #FFFFFF;
-  color: var(--navy);
+  background: var(--bg-subtle);
+  color: var(--text-main);
   font-family: inherit;
 }
 
@@ -149,7 +148,7 @@ textarea {
 }
 
 button {
-  border: 1.5px solid var(--navy);
+  border: none;
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 0.9rem;
@@ -159,7 +158,7 @@ button {
 }
 
 .btn-primary {
-  background: var(--navy);
+  background: var(--primary);
   color: #FFFFFF;
 }
 
@@ -168,10 +167,9 @@ button {
 }
 
 .btn-secondary {
-  background: #FFFFFF;
-  color: var(--navy);
-  border-color: var(--gold);
-  box-shadow: inset 0 0 0 1px var(--gold);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--border);
 }
 
 .tabs {
@@ -182,15 +180,15 @@ button {
 }
 
 .tab-btn {
-  background: #FFFFFF;
-  color: var(--navy);
-  border-color: var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
 }
 
 .tab-btn.active {
-  background: var(--rose);
+  background: var(--primary);
   color: #FFFFFF;
-  border-color: var(--rose);
+  border-color: var(--primary);
 }
 
 .stats {
@@ -202,57 +200,25 @@ button {
 }
 
 .stat-pill {
-  background: var(--cream);
-  color: var(--navy);
-  border: 1px solid var(--slate);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--border);
   padding: 5px 12px;
   border-radius: 999px;
   font-weight: 600;
 }
 
-.sticker-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.sticker-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--slate);
-  background: #FFFFFF;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.sticker-badge:nth-child(2) {
-  border-color: var(--rose);
-  background: #FDF3F3;
-}
-
-.sticker-badge:nth-child(3) {
-  border-color: var(--gold);
-  background: #FDF8EC;
-}
-
 .sheets-preview {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
-/* غلاف خفيف بأبيض سائد ولمسات ألوان اللوحة */
 .sheet-card {
-  background: #FFFFFF;
-  border: 1.5px solid var(--slate);
-  border-top: 5px solid var(--rose);
-  border-radius: 16px;
-  padding: 12px 14px 16px;
+  background: var(--paper-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
   box-shadow: var(--paper-shadow);
 }
 
@@ -260,8 +226,7 @@ button {
   display: flex;
   justify-content: space-between;
   font-size: 0.82rem;
-  color: var(--navy);
-  font-weight: 600;
+  color: var(--text-muted);
   margin-bottom: 8px;
 }
 
@@ -272,50 +237,51 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
-  border: 1.5px solid var(--slate);
-  border-radius: 10px;
-  min-height: 270px;
-  background: #FFFFFF;
+  border: 1px dashed var(--accent);
+  min-height: 250px;
+  background: var(--paper-bg);
 }
 
-/* العمود الداكن للسلك */
-.sheet-spread::before {
+/* السلك في المنتصف للمعاينة فقط */
+.sheet-spread::after {
   content: "";
   position: absolute;
-  top: -8px;
-  bottom: -8px;
+  top: 0;
+  bottom: 0;
   left: 50%;
-  width: 8px;
+  width: 18px;
   transform: translateX(-50%);
-  background: var(--navy);
-  border-radius: 999px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 10px,
+    var(--navy) 10px 14px,
+    transparent 14px 24px
+  );
   pointer-events: none;
   z-index: 2;
 }
 
-/* حلقات السلك الحلزونية */
-.sheet-spread::after {
+/* حلقات السلك بالذهبي */
+.sheet-spread::before {
   content: "";
   position: absolute;
-  top: 10px;
-  bottom: 10px;
+  top: 0;
+  bottom: 0;
   left: 50%;
-  width: 32px;
+  width: 26px;
   transform: translateX(-50%);
   background: repeating-linear-gradient(
     to bottom,
-    transparent 0 12px,
-    var(--gold) 12px 18px,
-    var(--rose) 18px 20px,
-    transparent 20px 34px
+    transparent 0 8px,
+    rgba(228, 169, 60, 0.35) 8px 16px,
+    transparent 16px 24px
   );
-  border-radius: 999px;
   pointer-events: none;
-  z-index: 3;
+  z-index: 1;
 }
 
 .half-page {
-  padding: 18px 28px 32px;
+  padding: 16px 22px 24px;
   overflow: hidden;
   position: relative;
   white-space: pre-wrap;
@@ -335,7 +301,7 @@ button {
 }
 
 .sheet-spread .half-page:first-child {
-  border-right: 1.5px solid var(--border);
+  border-right: 1px dashed var(--slate);
 }
 
 /* معاينة الورقة الطولية */
@@ -355,54 +321,49 @@ body.paper-portrait .half-page {
 
 body.paper-portrait .sheet-spread .half-page:first-child {
   border-right: none;
-  border-bottom: 1.5px solid var(--border);
+  border-bottom: 1px dashed var(--slate);
 }
 
 .page-num {
   position: absolute;
-  bottom: 8px;
+  bottom: 6px;
   font-size: 11px;
-  font-weight: 700;
-  color: var(--navy);
-  background: var(--cream);
-  border: 1px solid var(--slate);
-  border-radius: 6px;
-  padding: 1px 7px;
+  color: var(--text-muted);
 }
 
-[dir="rtl"] .page-num { left: 12px; }
-[dir="ltr"] .page-num { right: 12px; }
+[dir="rtl"] .page-num { left: 10px; }
+[dir="ltr"] .page-num { right: 10px; }
 
 .guide-box {
   margin-top: 16px;
-  background: #FFFFFF;
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 0.9rem;
 }
 
-[dir="rtl"] .guide-box { border-right: 5px solid var(--gold); }
-[dir="ltr"] .guide-box { border-left: 5px solid var(--gold); }
+[dir="rtl"] .guide-box { border-right: 4px solid var(--rose); }
+[dir="ltr"] .guide-box { border-left: 4px solid var(--rose); }
 
+/* إعدادات الطباعة */
 @media print {
-  body { background: #ffffff; }
-  .app-header, .panel:first-child, .tabs, .stats, .sticker-strip, .guide-box, .sheet-meta {
+  body { background: #FFFFFF; }
+  .app-header, .panel:first-child, .tabs, .stats, .guide-box, .sheet-meta {
     display: none !important;
   }
   .container { display: block; margin: 0; padding: 0; max-width: none; }
   .panel { border: none; box-shadow: none; padding: 0; }
   .sheet-card {
-    width: 100%; margin: 0; padding: 0; box-shadow: none; border: none; background: #ffffff;
+    width: 100%; margin: 0; padding: 0; box-shadow: none; border: none;
     page-break-after: always; break-after: page;
   }
   .sheet-card:last-child { page-break-after: auto; break-after: auto; }
-  .sheet-spread { direction: ltr; border: none; background: #ffffff; }
+  .sheet-spread { direction: ltr; border: none; }
   .sheet-spread::before, .sheet-spread::after { display: none !important; }
   body.paper-landscape .sheet-spread { width: 297mm; height: 210mm; grid-template-columns: 1fr 1fr; }
   body.paper-portrait .sheet-spread { width: 210mm; height: 297mm; grid-template-columns: 1fr; }
   .half-page { overflow: visible; padding: 14mm 12mm; line-height: 1.6; }
-  .page-num { background: transparent; border: none; }
   body.print-mode-front .sheet-card[data-side="back"] { display: none !important; }
   body.print-mode-back .sheet-card[data-side="front"] { display: none !important; }
 }
