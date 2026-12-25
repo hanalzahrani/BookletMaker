@@ -1,22 +1,25 @@
 /* =========================================
-   لوحة الألوان — مستوحاة من ملصقات المكتب
+   لوحة الألوان — مطابقة للوحة المختارة
    ========================================= */
 :root {
-  --bg-app: #f4efe8;          /* خلفية دافئة */
-  --bg-surface: #fcfaf6;      /* خلفية اللوحات */
-  --bg-subtle: #efe7da;       /* خلفية ثانوية */
-  --primary: #4d6a47;         /* أخضر نباتي/زيتوني */
-  --primary-hover: #3b5336;   /* تحويم الأخضر */
-  --gold: #e2b14c;            /* ذهبي/خردلي */
-  --mocha: #8c5d3c;           /* موكا/قهوة */
-  --peach: #f3c59b;           /* مشمشي/وردي دافئ */
-  --primary-soft: #f7e6c4;    /* أصفر كريمي للشارات */
-  --accent: #e2b14c;          /* حد التمييز */
-  --text-main: #262320;       /* فحمي للنصوص */
-  --text-muted: #665b52;      /* رمادي دافئ */
-  --border: #cbb99f;          /* حدود ناعمة */
-  --paper-bg: #fbf8f2;        /* لون ورق الكتيّب */
-  --paper-shadow: 0 10px 0 var(--mocha), 0 18px 28px rgba(38, 35, 32, 0.16);
+  --rose: #DB8084;            /* وردي مرجاني */
+  --navy: #23314A;            /* كحلي داكن */
+  --slate: #8FA1B1;           /* أزرق رمادي هادئ */
+  --gold: #E4A93C;            /* ذهبي دافئ */
+  --cream: #F5EFE6;           /* كريمي / أوف وايت */
+
+  --bg-app: var(--cream);
+  --bg-surface: #FCF9F4;
+  --bg-subtle: #EAE2D7;
+  --primary: var(--navy);
+  --primary-hover: #182233;
+  --primary-soft: #E5ECF2;
+  --accent: var(--rose);
+  --text-main: var(--navy);
+  --text-muted: #556578;
+  --border: var(--slate);
+  --paper-bg: var(--cream);
+  --paper-shadow: 0 10px 0 var(--slate), 0 18px 28px rgba(35, 49, 74, 0.16);
 }
 
 * {
@@ -27,17 +30,17 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
   background:
-    radial-gradient(circle at 12% 18%, rgba(243, 197, 155, 0.35), transparent 34%),
-    radial-gradient(circle at 88% 12%, rgba(226, 177, 76, 0.25), transparent 36%),
-    radial-gradient(circle at 82% 88%, rgba(77, 106, 71, 0.16), transparent 40%),
+    radial-gradient(circle at 12% 16%, rgba(219, 128, 132, 0.22), transparent 34%),
+    radial-gradient(circle at 88% 14%, rgba(228, 169, 60, 0.22), transparent 36%),
+    radial-gradient(circle at 82% 88%, rgba(143, 161, 177, 0.25), transparent 40%),
     var(--bg-app);
   color: var(--text-main);
   line-height: 1.65;
 }
 
 .app-header {
-  background: linear-gradient(135deg, var(--primary) 0%, #374d33 55%, var(--mocha) 100%);
-  color: #fbf8f2;
+  background: linear-gradient(135deg, var(--navy) 0%, #324463 65%, var(--rose) 140%);
+  color: var(--cream);
   padding: 18px 24px;
   display: flex;
   flex-wrap: wrap;
@@ -55,7 +58,7 @@ body {
 .app-header p {
   margin: 2px 0 0;
   font-size: 0.9rem;
-  color: var(--peach);
+  color: #F6D8D9;
 }
 
 .header-actions {
@@ -66,8 +69,8 @@ body {
 }
 
 .lang-btn {
-  background: rgba(251, 248, 242, 0.16);
-  color: #fbf8f2;
+  background: rgba(245, 239, 230, 0.14);
+  color: var(--cream);
   border: 1.5px solid var(--gold);
   border-radius: 10px;
   padding: 9px 14px;
@@ -77,7 +80,7 @@ body {
 }
 
 .lang-btn:hover {
-  background: rgba(226, 177, 76, 0.3);
+  background: rgba(228, 169, 60, 0.28);
 }
 
 .container {
@@ -98,16 +101,16 @@ body {
 
 .panel {
   background: var(--bg-surface);
-  border: 2px solid var(--text-main);
+  border: 2px solid var(--navy);
   border-radius: 16px;
   padding: 18px;
-  box-shadow: 0 6px 0 var(--peach);
+  box-shadow: 0 6px 0 var(--slate);
 }
 
 .panel h2 {
   margin: 0 0 12px;
   font-size: 1.05rem;
-  color: var(--primary);
+  color: var(--navy);
 }
 
 label {
@@ -115,17 +118,17 @@ label {
   font-size: 0.9rem;
   font-weight: 600;
   margin: 10px 0 6px;
-  color: var(--text-main);
+  color: var(--navy);
 }
 
 textarea, input[type="number"], select {
   width: 100%;
-  border: 1.5px solid var(--text-main);
+  border: 1.5px solid var(--navy);
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 0.95rem;
-  background: var(--paper-bg);
-  color: var(--text-main);
+  background: var(--cream);
+  color: var(--navy);
   font-family: inherit;
 }
 
@@ -148,7 +151,7 @@ textarea {
 }
 
 button {
-  border: 1.5px solid var(--text-main);
+  border: 1.5px solid var(--navy);
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 0.9rem;
@@ -158,8 +161,8 @@ button {
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: #fbf8f2;
+  background: var(--navy);
+  color: var(--cream);
 }
 
 .btn-primary:hover {
@@ -168,7 +171,7 @@ button {
 
 .btn-secondary {
   background: var(--gold);
-  color: var(--text-main);
+  color: var(--navy);
 }
 
 .tabs {
@@ -180,12 +183,12 @@ button {
 
 .tab-btn {
   background: var(--bg-subtle);
-  color: var(--text-main);
+  color: var(--navy);
 }
 
 .tab-btn.active {
-  background: var(--peach);
-  color: var(--text-main);
+  background: var(--rose);
+  color: var(--cream);
 }
 
 .stats {
@@ -198,8 +201,8 @@ button {
 
 .stat-pill {
   background: var(--primary-soft);
-  color: var(--text-main);
-  border: 1.5px solid var(--text-main);
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
   padding: 5px 12px;
   border-radius: 999px;
   font-weight: 600;
@@ -218,16 +221,23 @@ button {
   gap: 6px;
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1.5px solid var(--text-main);
-  background: #fbf8f2;
-  box-shadow: 0 3px 0 var(--mocha);
+  border: 1.5px solid var(--navy);
+  background: var(--cream);
+  box-shadow: 0 3px 0 var(--slate);
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--text-main);
+  color: var(--navy);
 }
 
-.sticker-badge:nth-child(2) { background: var(--primary-soft); box-shadow: 0 3px 0 var(--gold); }
-.sticker-badge:nth-child(3) { background: #fbe4d2; box-shadow: 0 3px 0 var(--primary); }
+.sticker-badge:nth-child(2) {
+  background: #F6D8D9;
+  box-shadow: 0 3px 0 var(--rose);
+}
+
+.sticker-badge:nth-child(3) {
+  background: #F9E7BE;
+  box-shadow: 0 3px 0 var(--gold);
+}
 
 .sheets-preview {
   display: flex;
@@ -235,38 +245,35 @@ button {
   gap: 24px;
 }
 
-/* غلاف الكتيّب بروح الملصقات */
+/* غلاف الكتيّب */
 .sheet-card {
-  background: linear-gradient(180deg, var(--mocha) 0%, #6d472d 100%);
-  border: 2.5px solid var(--text-main);
+  background: linear-gradient(180deg, var(--navy) 0%, #344766 100%);
+  border: 2.5px solid var(--navy);
   border-radius: 16px;
   padding: 12px 14px 16px;
-  box-shadow: 0 8px 0 var(--text-main);
+  box-shadow: 0 8px 0 var(--rose);
 }
 
 .sheet-meta {
   display: flex;
   justify-content: space-between;
   font-size: 0.82rem;
-  color: #fbf8f2;
+  color: var(--cream);
   font-weight: 600;
   margin-bottom: 8px;
 }
 
+/* ورق الكتيّب بدون تسطير */
 .sheet-spread {
   position: relative;
   direction: ltr;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
-  border: 2px solid var(--text-main);
+  border: 2px solid var(--navy);
   border-radius: 10px;
   min-height: 270px;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--paper-bg) 0 28px,
-    rgba(77, 106, 71, 0.14) 28px 29px
-  );
+  background: var(--cream);
 }
 
 /* العمود الداكن للسلك */
@@ -278,7 +285,7 @@ button {
   left: 50%;
   width: 10px;
   transform: translateX(-50%);
-  background: var(--text-main);
+  background: var(--navy);
   border-radius: 999px;
   pointer-events: none;
   z-index: 2;
@@ -297,7 +304,7 @@ button {
     to bottom,
     transparent 0 12px,
     var(--gold) 12px 18px,
-    var(--text-main) 18px 20px,
+    var(--rose) 18px 20px,
     transparent 20px 34px
   );
   border-radius: 999px;
@@ -326,7 +333,7 @@ button {
 }
 
 .sheet-spread .half-page:first-child {
-  border-right: 2px solid var(--text-main);
+  border-right: 2px solid var(--navy);
 }
 
 /* معاينة الورقة الطولية */
@@ -346,7 +353,7 @@ body.paper-portrait .half-page {
 
 body.paper-portrait .sheet-spread .half-page:first-child {
   border-right: none;
-  border-bottom: 2px solid var(--text-main);
+  border-bottom: 2px solid var(--navy);
 }
 
 .page-num {
@@ -354,9 +361,9 @@ body.paper-portrait .sheet-spread .half-page:first-child {
   bottom: 8px;
   font-size: 11px;
   font-weight: 700;
-  color: var(--text-main);
-  background: var(--peach);
-  border: 1px solid var(--text-main);
+  color: var(--navy);
+  background: var(--gold);
+  border: 1px solid var(--navy);
   border-radius: 6px;
   padding: 1px 7px;
 }
@@ -367,14 +374,14 @@ body.paper-portrait .sheet-spread .half-page:first-child {
 .guide-box {
   margin-top: 16px;
   background: var(--primary-soft);
-  border: 1.5px solid var(--text-main);
+  border: 1.5px solid var(--navy);
   padding: 12px 14px;
   border-radius: 10px;
   font-size: 0.9rem;
 }
 
-[dir="rtl"] .guide-box { border-right: 6px solid var(--primary); }
-[dir="ltr"] .guide-box { border-left: 6px solid var(--primary); }
+[dir="rtl"] .guide-box { border-right: 6px solid var(--rose); }
+[dir="ltr"] .guide-box { border-left: 6px solid var(--rose); }
 
 @media print {
   body { background: #ffffff; }
