@@ -1,17 +1,14 @@
-/* BookletMaker — توازن ~40% أبيض + حضور أوضح لألوان اللوحة + بدون تسطير */
+/* BookletMaker — 40% أبيض + 15% لكل لون (#DB8084, #23314A, #8FA1B1, #E4A93C) + بدون تسطير */
 :root {
-  --c-rose: #DB8084;
-  --c-navy: #23314A;
-  --c-slate: #8FA1B1;
-  --c-gold: #E4A93C;
-  --c-cream: #F5EFE6;
+  --c-white: #FFFFFF;        /* 40% */
+  --c-rose: #DB8084;         /* 15% */
+  --c-navy: #23314A;         /* 15% */
+  --c-slate: #8FA1B1;        /* 15% */
+  --c-gold: #E4A93C;         /* 15% */
+  --c-cream: #F5EFE6;        /* لمسة خفيفة للظلال/الحدود الدقيقة */
 
-  --bg-page: var(--c-cream);        /* خلفية دافئة من اللوحة */
-  --bg-panel: #FBF8F3;              /* لوحات كريمية ناعمة */
-  --bg-field: #FFFFFF;              /* حقول بيضاء (ضمن حصة الأبيض) */
-  --line-soft: var(--c-slate);
   --ink: var(--c-navy);
-  --ink-muted: #42536B;
+  --ink-muted: #4A5A70;
 }
 
 * {
@@ -22,17 +19,16 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
   background:
-    radial-gradient(circle at 8% 12%, rgba(219, 128, 132, 0.18), transparent 36%),
-    radial-gradient(circle at 92% 18%, rgba(228, 169, 60, 0.16), transparent 38%),
-    var(--bg-page);
+    linear-gradient(180deg, rgba(143, 161, 177, 0.22) 0%, rgba(245, 239, 230, 0.35) 55%, rgba(219, 128, 132, 0.14) 100%),
+    var(--c-white);
   color: var(--ink);
   line-height: 1.65;
 }
 
-/* الهيدر: كحلي رئيسي + شريط وردي وذهبي */
+/* الهيدر: كحلي + لمسة ذهبية وردية */
 .app-header {
-  background: linear-gradient(120deg, var(--c-navy) 0%, #2E405E 68%, var(--c-rose) 135%);
-  color: #FFFFFF;
+  background: var(--c-navy);
+  color: var(--c-white);
   padding: 18px 24px;
   display: flex;
   flex-wrap: wrap;
@@ -61,12 +57,12 @@ body {
 }
 
 .lang-btn {
-  background: rgba(245, 239, 230, 0.16);
-  color: #FFFFFF;
-  border: 1.5px solid var(--c-gold);
+  background: var(--c-white);
+  color: var(--c-navy);
+  border: 2px solid var(--c-gold);
   border-radius: 10px;
   padding: 9px 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -86,10 +82,11 @@ body {
   }
 }
 
+/* اللوحات: حصة أزرق رمادي مع حدود واضحة */
 .panel {
-  background: var(--bg-panel);
+  background: rgba(143, 161, 177, 0.18);
   border: 1.5px solid var(--c-slate);
-  border-top: 4px solid var(--c-navy);
+  border-top: 4px solid var(--c-rose);
   border-radius: 14px;
   padding: 18px;
   box-shadow: 0 8px 22px rgba(35, 49, 74, 0.08);
@@ -108,13 +105,14 @@ label {
   margin: 10px 0 6px;
 }
 
+/* الحقول: بيضاء */
 textarea, input[type="number"], select {
   width: 100%;
-  border: 1.5px solid var(--c-slate);
+  border: 1.5px solid var(--c-navy);
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 0.95rem;
-  background: var(--bg-field);
+  background: var(--c-white);
   color: var(--ink);
   font-family: inherit;
 }
@@ -142,13 +140,13 @@ button {
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .btn-primary {
   background: var(--c-rose);
-  color: #FFFFFF;
+  color: var(--c-white);
 }
 
 .btn-secondary {
@@ -164,15 +162,13 @@ button {
 }
 
 .tab-btn {
-  background: var(--c-cream);
-  color: var(--c-navy);
-  border: 1.5px solid var(--c-slate);
+  background: var(--c-slate);
+  color: var(--c-white);
 }
 
 .tab-btn.active {
   background: var(--c-navy);
-  color: #FFFFFF;
-  border-color: var(--c-navy);
+  color: var(--c-white);
 }
 
 .stats {
@@ -184,12 +180,12 @@ button {
 }
 
 .stat-pill {
-  background: rgba(219, 128, 132, 0.22);
+  background: var(--c-gold);
   color: var(--c-navy);
-  border: 1.5px solid var(--c-rose);
+  border: 1px solid var(--c-navy);
   padding: 5px 12px;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .sheets-preview {
@@ -198,35 +194,36 @@ button {
   gap: 20px;
 }
 
-/* إطار الورقة بألوان اللوحة + ورق داخلي أبيض غير مسطّر */
+/* إطار الكتيّب */
 .sheet-card {
-  background: linear-gradient(180deg, rgba(143, 161, 177, 0.28) 0%, rgba(228, 169, 60, 0.16) 100%);
-  border: 1.5px solid var(--c-navy);
+  background: var(--c-navy);
+  border: 2px solid var(--c-navy);
   border-top: 5px solid var(--c-rose);
   border-radius: 14px;
   padding: 12px 14px 16px;
-  box-shadow: 0 10px 24px rgba(35, 49, 74, 0.11);
+  box-shadow: 0 10px 24px rgba(35, 49, 74, 0.14);
 }
 
 .sheet-meta {
   display: flex;
   justify-content: space-between;
   font-size: 0.82rem;
-  color: var(--c-navy);
+  color: var(--c-white);
   font-weight: 600;
   margin-bottom: 8px;
 }
 
+/* صفحة الكتيّب: بيضاء بالكامل بدون تسطير */
 .sheet-spread {
   position: relative;
   direction: ltr;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
-  border: 1.5px solid var(--c-navy);
+  border: 1.5px solid var(--c-slate);
   border-radius: 10px;
   min-height: 250px;
-  background: #FFFFFF;
+  background: var(--c-white);
 }
 
 .sheet-spread::before {
@@ -319,25 +316,25 @@ body.paper-portrait .sheet-spread .half-page:first-child {
 
 .guide-box {
   margin-top: 16px;
-  background: rgba(228, 169, 60, 0.16);
-  border: 1px solid var(--c-slate);
+  background: var(--c-white);
+  border: 1.5px solid var(--c-slate);
   padding: 12px 14px;
   border-radius: 8px;
   font-size: 0.9rem;
 }
 
-[dir="rtl"] .guide-box { border-right: 4px solid var(--c-rose); }
-[dir="ltr"] .guide-box { border-left: 4px solid var(--c-rose); }
+[dir="rtl"] .guide-box { border-right: 5px solid var(--c-gold); }
+[dir="ltr"] .guide-box { border-left: 5px solid var(--c-gold); }
 
 @media print {
-  body { background: #FFFFFF; }
+  body { background: var(--c-white); }
   .app-header, .panel:first-child, .tabs, .stats, .guide-box, .sheet-meta {
     display: none !important;
   }
   .container { display: block; margin: 0; padding: 0; max-width: none; }
-  .panel { border: none; box-shadow: none; padding: 0; }
+  .panel { border: none; box-shadow: none; padding: 0; background: var(--c-white); }
   .sheet-card {
-    width: 100%; margin: 0; padding: 0; box-shadow: none; border: none;
+    width: 100%; margin: 0; padding: 0; box-shadow: none; border: none; background: var(--c-white);
     page-break-after: always; break-after: page;
   }
   .sheet-card:last-child { page-break-after: auto; break-after: auto; }
