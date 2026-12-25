@@ -295,6 +295,35 @@ button {
   body {
     background: #ffffff;
   }
+   /* معاينة الورقة الطولية */
+body.paper-portrait .sheet-spread {
+  grid-template-columns: 1fr;
+  min-height: 360px;
+}
+
+body.paper-portrait .half-page {
+  min-height: 180px;
+}
+
+[dir="rtl"] body.paper-portrait .half-page:first-child,
+[dir="ltr"] body.paper-portrait .half-page:first-child {
+  border-left: none;
+  border-right: none;
+  border-bottom: 1px dashed var(--accent);
+}
+
+/* الطباعة حسب الاتجاه المختار */
+@media print {
+  body.paper-portrait .sheet-spread {
+    width: 210mm;
+    height: 297mm;
+  }
+
+  body.paper-landscape .sheet-spread {
+    width: 297mm;
+    height: 210mm;
+  }
+}
   .app-header, .panel:first-child, .tabs, .stats, .guide-box, .sheet-meta {
     display: none !important;
   }
