@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منظم الكتيّب الذكي — Booklet Maker</title>
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=34" />
 </head>
 <body>
   <header class="app-header">
-    <div class="brand-wrap">
-      <span class="brand-icon" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="4" width="18" height="16" rx="3" fill="#F5EFE6" stroke="#23314A" stroke-width="2" />
-          <line x1="12" y1="4" x2="12" y2="20" stroke="#DB8084" stroke-width="2.2" stroke-dasharray="2 2" />
-          <circle cx="18" cy="7" r="2.5" fill="#E4A93C" />
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; background: #D8A24A; border: 1.5px solid #2B2724;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M4 6.5C4 5.67 4.67 5 5.5 5H11V19H5.5C4.67 19 4 18.33 4 17.5V6.5Z" fill="#FFFFFF" stroke="#2B2724" stroke-width="1.8"/>
+          <path d="M13 5H18.5C19.33 5 20 5.67 20 6.5V17.5C20 18.33 19.33 19 18.5 19H13V5Z" fill="#F6F2EA" stroke="#2B2724" stroke-width="1.8"/>
+          <path d="M12 4.5V19.5" stroke="#8C6245" stroke-width="2" stroke-dasharray="2 2"/>
         </svg>
       </span>
       <div>
@@ -23,14 +23,31 @@
     </div>
     <div class="header-actions">
       <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
-      <button class="btn-secondary" id="btnPrintFront" onclick="printPart('front')">طباعة الجزء 1 (الأمام)</button>
-      <button class="btn-primary" id="btnPrintBack" onclick="printPart('back')">طباعة الجزء 2 (الخلف)</button>
+      <button class="btn-secondary" id="btnPrintFront" onclick="printPart('front')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align: -2px; margin-inline-end: 4px;">
+          <path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke="#2B2724" stroke-width="2"/>
+          <rect x="6" y="14" width="12" height="6" rx="1" fill="#FFFFFF" stroke="#2B2724" stroke-width="1.8"/>
+        </svg>
+        طباعة الجزء 1 (الأمام)
+      </button>
+      <button class="btn-primary" id="btnPrintBack" onclick="printPart('back')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align: -2px; margin-inline-end: 4px;">
+          <path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="6" y="14" width="12" height="6" rx="1" fill="#D8A24A" stroke="#FFFFFF" stroke-width="1.6"/>
+        </svg>
+        طباعة الجزء 2 (الخلف)
+      </button>
     </div>
   </header>
 
   <main class="container">
     <section class="panel">
-      <h2 id="settingsTitle">إعدادات النص والكتيّب</h2>
+      <h2 id="settingsTitle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align: -3px; margin-inline-end: 6px;">
+          <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17l-1 3Z" fill="#D8A24A" stroke="#2B2724" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        إعدادات النص والكتيّب
+      </h2>
       <label for="bookText" id="lblBookText">النص المراد تحويله إلى كتيّب</label>
       <textarea id="bookText" placeholder="الصقي النص هنا..."></textarea>
 
@@ -58,8 +75,18 @@
       </select>
 
       <div class="actions">
-        <button class="btn-primary" id="btnUpdate" onclick="renderBooklet()">تحديث الكتيّب</button>
-        <button class="btn-secondary" id="btnClear" onclick="clearText()">مسح النص</button>
+        <button class="btn-primary" id="btnUpdate" onclick="renderBooklet()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align: -2px; margin-inline-end: 4px;">
+            <path d="M20 12a8 8 0 1 1-2.35-5.65M20 4v5h-5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          تحديث الكتيّب
+        </button>
+        <button class="btn-secondary" id="btnClear" onclick="clearText()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align: -2px; margin-inline-end: 4px;">
+            <path d="M4 7h16M9 7V5h6v2m-8 4v7m5-7v7m5-7v7M6 7l1 13h10l1-13" stroke="#2B2724" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          مسح النص
+        </button>
       </div>
     </section>
 
@@ -70,42 +97,33 @@
         <button id="tab-back" class="tab-btn" onclick="switchTab('back')">الجزء 2: الوجه الخلفي</button>
       </div>
 
-      <div class="visual-toolbar">
-        <div class="sticker-strip" aria-hidden="true">
-          <span class="sticker-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M12 20V11M12 14C8 14 5 11 5 7c4 0 7 3 7 7Zm0-2c4 0 7-3 7-7-4 0-7 3-7 7Z" stroke="#23314A" stroke-width="2" fill="#8FA1B1" />
-            </svg>
-            Desk Study
-          </span>
-          <span class="sticker-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <rect x="4" y="5" width="16" height="14" rx="2" fill="#E4A93C" stroke="#23314A" stroke-width="2" />
-              <path d="M8 10h8M8 14h5" stroke="#23314A" stroke-width="2" />
-            </svg>
-            Notes
-          </span>
-          <span class="sticker-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M5 9h12v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Zm12 1h2a2 2 0 1 1 0 4h-2" fill="#DB8084" stroke="#23314A" stroke-width="2" />
-            </svg>
-            Coffee Break
-          </span>
-          <span class="sticker-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3l2.4 5.2L20 9l-4 3.9.9 5.6L12 15.8 7.1 18.5 8 12.9 4 9l5.6-.8L12 3Z" fill="#F5EFE6" stroke="#23314A" stroke-width="1.8" />
-            </svg>
-            Clean Print
-          </span>
-        </div>
-
-        <div class="palette-ratio" title="40% أبيض + توزيع اللوحة" aria-hidden="true">
-          <span style="flex: 40; background: #FFFFFF;"></span>
-          <span style="flex: 15; background: #DB8084;"></span>
-          <span style="flex: 15; background: #23314A;"></span>
-          <span style="flex: 15; background: #8FA1B1;"></span>
-          <span style="flex: 15; background: #E4A93C;"></span>
-        </div>
+      <div class="sticker-strip" aria-hidden="true">
+        <span class="sticker-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 20v-8m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6Zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z" fill="#5A6E52" stroke="#2B2724" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          Focus
+        </span>
+        <span class="sticker-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="4" width="14" height="16" rx="2" fill="#D8A24A" stroke="#2B2724" stroke-width="1.8"/>
+            <path d="M8.5 9h7M8.5 13h5" stroke="#2B2724" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Booklet
+        </span>
+        <span class="sticker-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Zm11 1.5h2a1.8 1.8 0 1 1 0 3.6h-2" fill="#8C6245" stroke="#2B2724" stroke-width="1.8"/>
+            <path d="M9 5.5c0 1 1 1.2 1 2.2M13 5.5c0 1 1 1.2 1 2.2" stroke="#2B2724" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          Break
+        </span>
+        <span class="sticker-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.5l2.2 4.8 5.3.7-3.9 3.7 1 5.2L12 15.9l-4.6 2.3 1-5.2-3.9-3.7 5.3-.7L12 3.5Z" fill="#EFE8DC" stroke="#2B2724" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          Print Ready
+        </span>
       </div>
 
       <div class="stats" id="statsBar"></div>
@@ -115,6 +133,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=31" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
