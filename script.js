@@ -92,6 +92,13 @@ Print Part 1 (Front) first, flip the sheets according to your printer feed, then
   }
 };
 
+window.addEventListener('error', (e) => {
+  const area = document.getElementById('previewArea');
+  if (area && !area.innerHTML.trim()) {
+    area.innerHTML = `<div class="guide-box">تعذر رسم المعاينة: ${e.message}</div>`;
+  }
+});
+
 function applyOrientation() {
   const orientation = document.getElementById('orientation')?.value || 'landscape';
   document.body.classList.remove('paper-landscape', 'paper-portrait');
@@ -114,32 +121,41 @@ function applyLanguage(lang) {
   document.documentElement.dir = t.dir;
   document.title = t.docTitle;
 
-  document.getElementById('appTitle').textContent = t.appTitle;
-  document.getElementById('appSubtitle').textContent = t.appSubtitle;
-  document.getElementById('langToggle').textContent = t.langToggle;
-  document.getElementById('btnPrintFront').textContent = t.btnPrintFront;
-  document.getElementById('btnPrintBack').textContent = t.btnPrintBack;
-  document.getElementById('settingsTitle').textContent = t.settingsTitle;
-  document.getElementById('lblBookText').textContent = t.lblBookText;
-  document.getElementById('bookText').placeholder = t.placeholder;
-  document.getElementById('lblFontSize').textContent = t.lblFontSize;
-  document.getElementById('lblCharsPerPage').textContent = t.lblCharsPerPage;
-  document.getElementById('lblFlipMode').textContent = t.lblFlipMode;
-  document.getElementById('optNormal').textContent = t.optNormal;
-  document.getElementById('optReverse').textContent = t.optReverse;
-  document.getElementById('lblOrientation').textContent = t.lblOrientation;
-  document.getElementById('optLandscape').textContent = t.optLandscape;
-  document.getElementById('optPortrait').textContent = t.optPortrait;
-  document.getElementById('btnUpdate').textContent = t.btnUpdate;
-  document.getElementById('btnClear').textContent = t.btnClear;
-  document.getElementById('tab-all').textContent = t.tabAll;
-  document.getElementById('tab-front').textContent = t.tabFront;
-  document.getElementById('tab-back').textContent = t.tabBack;
-  document.getElementById('guideBox').innerHTML = t.guide;
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  setText('appTitle', t.appTitle);
+  setText('appSubtitle', t.appSubtitle);
+  setText('langToggle', t.langToggle);
+  setText('btnPrintFront', t.btnPrintFront);
+  setText('btnPrintBack', t.btnPrintBack);
+  setText('settingsTitle', t.settingsTitle);
+  setText('lblBookText', t.lblBookText);
+  setText('lblFontSize', t.lblFontSize);
+  setText('lblCharsPerPage', t.lblCharsPerPage);
+  setText('lblFlipMode', t.lblFlipMode);
+  setText('optNormal', t.optNormal);
+  setText('optReverse', t.optReverse);
+  setText('lblOrientation', t.lblOrientation);
+  setText('optLandscape', t.optLandscape);
+  setText('optPortrait', t.optPortrait);
+  setText('btnUpdate', t.btnUpdate);
+  setText('btnClear', t.btnClear);
+  setText('tab-all', t.tabAll);
+  setText('tab-front', t.tabFront);
+  setText('tab-back', t.tabBack);
+
+  const guideBox = document.getElementById('guideBox');
+  if (guideBox) guideBox.innerHTML = t.guide;
 
   const box = document.getElementById('bookText');
-  if (!box.value.trim() || box.value === i18n.ar.sampleText || box.value === i18n.en.sampleText) {
-    box.value = t.sampleText;
+  if (box) {
+    box.placeholder = t.placeholder;
+    if (!box.value.trim() || box.value === i18n.ar.sampleText || box.value === i18n.en.sampleText) {
+      box.value = t.sampleText;
+    }
   }
 
   renderBooklet();
@@ -244,22 +260,27 @@ function renderBooklet() {
   applyOrientation();
   const t = i18n[currentLang];
   const isRtl = currentLang === 'ar';
-  const text = document.getElementById('bookText').value;
-  const fontSize = Math.max(12, Math.min(24, Number(document.getElementById('fontSize').value) || 16));
-  const charsPerPage = Math.max(120, Math.min(700, Number(document.getElementById('charsPerPage').value) || 280));
-  const reverseBack = document.getElementById('flipMode').value === 'reverse';
+  const text = document.getElementById('bookText')?.value || '';
+  const fontSize = Math.max(12, Math.min(24, Number(document.getElementById('fontSize')?.value) || 16));
+  const charsPerPage = Math.max(120, Math.min(700, Number(document.getElementById('charsPerPage')?.value) || 280));
+  const reverseBack = document.getElementById('flipMode')?.value === 'reverse';
 
   const pages = paginateText(text, charsPerPage);
   const sheets = buildBookletSheets(pages, reverseBack, isRtl);
   const numSheets = pages.length / 4;
 
-  document.getElementById('statsBar').innerHTML = `
-    <span class="stat-pill">${t.statPages}: ${pages.length}</span>
-    <span class="stat-pill">${t.statSheets}: ${numSheets}</span>
-    <span class="stat-pill">${t.statFont}: ${fontSize}pt</span>
-  `;
+  const statsBar = document.getElementById('statsBar');
+  if (statsBar) {
+    statsBar.innerHTML = `
+      <span class="stat-pill">${t.statPages}: ${pages.length}</span>
+      <span class="stat-pill">${t.statSheets}: ${numSheets}</span>
+      <span class="stat-pill">${t.statFont}: ${fontSize}pt</span>
+    `;
+  }
 
   const area = document.getElementById('previewArea');
+  if (!area) return;
+
   const filtered = sheets.filter(s => currentTab === 'all' || s.side === currentTab);
 
   area.innerHTML = filtered.map(sheet => {
@@ -292,7 +313,7 @@ function renderBooklet() {
 function switchTab(tab) {
   currentTab = tab;
   ['all', 'front', 'back'].forEach(t => {
-    document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+    document.getElementById(`tab-${t}`)?.classList.toggle('active', t === tab);
   });
   renderBooklet();
 }
@@ -307,7 +328,8 @@ function printPart(part) {
 }
 
 function clearText() {
-  document.getElementById('bookText').value = '';
+  const box = document.getElementById('bookText');
+  if (box) box.value = '';
   renderBooklet();
 }
 
