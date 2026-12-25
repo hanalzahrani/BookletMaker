@@ -155,3 +155,160 @@ function paginateText(text, charsPerPage) {
 
   const paragraphs = clean.split(/\n+/);
   const pages = [];
+  let current = '';
+
+  const splitLongParagraph = (para) => {
+    const chunks = [];
+    let rest = para.trim();
+    while (rest.length > charsPerPage) {
+      let cut = rest.lastIndexOf(' ', charsPerPage);
+      if (cut <= Math.floor(charsPerPage * 0.5)) cut = charsPerPage;
+      chunks.push(rest.slice(0, cut).trim());
+      rest = rest.slice(cut).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks;
+  };
+
+  for (const rawP of paragraphs) {
+    const p = rawP.trim();
+    if (!p) continue;
+
+    const parts = p.length > charsPerPage ? splitLongParagraph(p) : [p];
+    for (const part of parts) {
+      const candidate = current ? `${current}\n\n${part}` : part;
+      if (candidate.length <= charsPerPage) {
+        current = candidate;
+      } else {
+        if (current) pages.push(current);
+        current = part;
+      }
+    }
+  }
+
+  if (current) pages.push(current);
+
+  while (pages.length % 4 !== 0) {
+    pages.push('');
+  }
+  return pages;
+}
+
+function buildBookletSheets(pages, reverseBack, isRtl) {
+  const total = pages.length;
+  const numSheets = total / 4;
+  const sheets = [];
+
+  for (let i = 0; i < numSheets; i++) {
+    const frontOuter = total - 1 - 2 * i;
+    const frontInner = 2 * i;
+    const backInner = 2 * i + 1;
+    const backOuter = total - 2 - 2 * i;
+
+    sheets.push({
+      sheetIndex: i + 1,
+      side: 'front',
+      leftIdx: isRtl ? frontOuter : frontInner,
+      rightIdx: isRtl ? frontInner : frontOuter
+    });
+
+    sheets.push({
+      sheetIndex: i + 1,
+      side: 'back',
+      leftIdx: isRtl ? backInner : backOuter,
+      rightIdx: isRtl ? backOuter : backInner
+    });
+  }
+
+  if (reverseBack) {
+    const fronts = sheets.filter(s => s.side === 'front');
+    const backs = sheets.filter(s => s.side === 'back').reverse();
+    const interleaved = [];
+    for (let i = 0; i < fronts.length; i++) {
+      interleaved.push(fronts[i], backs[i]);
+    }
+    return interleaved;
+  }
+
+  return sheets;
+}
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&')
+    .replace(/</g, '<')
+    .replace(/>/g, '>');
+}
+
+function renderBooklet() {
+  applyOrientation();
+  const t = i18n[currentLang];
+  const isRtl = currentLang === 'ar';
+  const text = document.getElementById('bookText').value;
+  const fontSize = Math.max(12, Math.min(24, Number(document.getElementById('fontSize').value) || 16));
+  const charsPerPage = Math.max(120, Math.min(700, Number(document.getElementById('charsPerPage').value) || 280));
+  const reverseBack = document.getElementById('flipMode').value === 'reverse';
+
+  const pages = paginateText(text, charsPerPage);
+  const sheets = buildBookletSheets(pages, reverseBack, isRtl);
+  const numSheets = pages.length / 4;
+
+  document.getElementById('statsBar').innerHTML = `
+    <span class="stat-pill">${t.statPages}: ${pages.length}</span>
+    <span class="stat-pill">${t.statSheets}: ${numSheets}</span>
+    <span class="stat-pill">${t.statFont}: ${fontSize}pt</span>
+  `;
+
+  const area = document.getElementById('previewArea');
+  const filtered = sheets.filter(s => currentTab === 'all' || s.side === currentTab);
+
+  area.innerHTML = filtered.map(sheet => {
+    const label = sheet.side === 'front' ? t.frontSide : t.backSide;
+    const leftContent = pages[sheet.leftIdx] || '';
+    const rightContent = pages[sheet.rightIdx] || '';
+    const pageDir = isRtl ? 'rtl' : 'ltr';
+
+    return `
+      <article class="sheet-card" data-side="${sheet.side}">
+        <div class="sheet-meta">
+          <span>${t.sheetLabel} ${sheet.sheetIndex} — ${label}</span>
+          <span>${t.pageWord} ${sheet.leftIdx + 1} | ${t.pageWord} ${sheet.rightIdx + 1}</span>
+        </div>
+        <div class="sheet-spread" style="font-size: ${fontSize}pt;">
+          <div class="half-page" dir="${pageDir}">
+            ${escapeHtml(leftContent)}
+            <span class="page-num">${sheet.leftIdx + 1}</span>
+          </div>
+          <div class="half-page" dir="${pageDir}">
+            ${escapeHtml(rightContent)}
+            <span class="page-num">${sheet.rightIdx + 1}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  ['all', 'front', 'back'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+  });
+  renderBooklet();
+}
+
+function printPart(part) {
+  document.body.classList.remove('print-mode-front', 'print-mode-back');
+  document.body.classList.add(part === 'front' ? 'print-mode-front' : 'print-mode-back');
+  window.print();
+  setTimeout(() => {
+    document.body.classList.remove('print-mode-front', 'print-mode-back');
+  }, 500);
+}
+
+function clearText() {
+  document.getElementById('bookText').value = '';
+  renderBooklet();
+}
+
+applyLanguage('ar');
