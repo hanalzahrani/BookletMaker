@@ -18,6 +18,9 @@ const i18n = {
     lblFlipMode: 'اتجاه قلب الورق للجزء الثاني',
     optNormal: 'ترتيب قياسي (مناسب لأغلب الطابعات)',
     optReverse: 'عكس ترتيب الأوراق الخلفية',
+    lblOrientation: 'اتجاه الورق',
+    optLandscape: 'عرضي (Landscape)',
+    optPortrait: 'طولي (Portrait)',
     btnUpdate: 'تحديث الكتيّب',
     btnClear: 'مسح النص',
     tabAll: 'كل الأوراق',
@@ -59,6 +62,9 @@ const i18n = {
     lblFlipMode: 'Paper flip order for Part 2',
     optNormal: 'Standard order (fits most printers)',
     optReverse: 'Reverse back-sheet order',
+    lblOrientation: 'Paper orientation',
+    optLandscape: 'Landscape',
+    optPortrait: 'Portrait',
     btnUpdate: 'Update Booklet',
     btnClear: 'Clear Text',
     tabAll: 'All Sheets',
@@ -86,6 +92,20 @@ Print Part 1 (Front) first, flip the sheets according to your printer feed, then
   }
 };
 
+function applyOrientation() {
+  const orientation = document.getElementById('orientation')?.value || 'landscape';
+  document.body.classList.remove('paper-landscape', 'paper-portrait');
+  document.body.classList.add(`paper-${orientation}`);
+
+  let pageStyle = document.getElementById('dynamicPageStyle');
+  if (!pageStyle) {
+    pageStyle = document.createElement('style');
+    pageStyle.id = 'dynamicPageStyle';
+    document.head.appendChild(pageStyle);
+  }
+  pageStyle.textContent = `@media print { @page { size: A4 ${orientation}; margin: 0; } }`;
+}
+
 function applyLanguage(lang) {
   currentLang = lang;
   const t = i18n[lang];
@@ -107,6 +127,9 @@ function applyLanguage(lang) {
   document.getElementById('lblFlipMode').textContent = t.lblFlipMode;
   document.getElementById('optNormal').textContent = t.optNormal;
   document.getElementById('optReverse').textContent = t.optReverse;
+  document.getElementById('lblOrientation').textContent = t.lblOrientation;
+  document.getElementById('optLandscape').textContent = t.optLandscape;
+  document.getElementById('optPortrait').textContent = t.optPortrait;
   document.getElementById('btnUpdate').textContent = t.btnUpdate;
   document.getElementById('btnClear').textContent = t.btnClear;
   document.getElementById('tab-all').textContent = t.tabAll;
@@ -204,6 +227,7 @@ function escapeHtml(str) {
 }
 
 function renderBooklet() {
+  applyOrientation();
   const t = i18n[currentLang];
   const isRtl = currentLang === 'ar';
   const text = document.getElementById('bookText').value;
