@@ -217,47 +217,4 @@ button {
 .sheet-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-
-.sheet-spread {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  border: 1px dashed var(--accent);
-  min-height: 250px;
-  background: var(--paper-bg);
-}
-
-.half-page {
-  padding: 16px;
-  overflow: hidden;
-  position: relative;
-  white-space: pre-wrap;
-  word-break: break-word;
-  text-align: start;
-  unicode-bidi: plaintext;
-}
-
-[dir="rtl"] .half-page,
-[dir="rtl"] textarea {
-  text-align: right;
-}
-
-[dir="ltr"] .half-page,
-[dir="ltr"] textarea {
-  text-align: left;
-}
-
-[dir="rtl"] .half-page:first-child {
-  border-left: 1px dashed var(--accent);
-}
-
-[dir="ltr"] .half-page:first-child {
-  border-right: 1px dashed var(--accent);
-}
-
-/* معاينة الورقة الطولية على الشاشة */
-body.paper-portrait .sheet-spread {
+  font-size:
