@@ -42,6 +42,12 @@
         <option value="reverse" id="optReverse">عكس ترتيب الأوراق الخلفية</option>
       </select>
 
+      <label for="orientation" id="lblOrientation">اتجاه الورق</label>
+      <select id="orientation" onchange="renderBooklet()">
+        <option value="landscape" id="optLandscape">عرضي (Landscape)</option>
+        <option value="portrait" id="optPortrait">طولي (Portrait)</option>
+      </select>
+
       <div class="actions">
         <button class="btn-primary" id="btnUpdate" onclick="renderBooklet()">تحديث الكتيّب</button>
         <button class="btn-secondary" id="btnClear" onclick="clearText()">مسح النص</button>
