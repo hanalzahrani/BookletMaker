@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظم الكتيّب الذكي — Booklet Maker</title>
+  <style>
+    /* =========================================
+       لوحة الألوان — عدّلي القيم هنا مباشرة
+       ========================================= */
+    :root {
+      --bg-app: #eef4f5;          /* خلفية الصفحة الرئيسية */
+      --bg-surface: #ffffff;      /* خلفية البطاقات واللوحات */
+      --bg-subtle: #f4f9f9;       /* خلفية ثانوية هادئة */
+      --primary: #0f5c6e;         /* اللون الأساسي (تركواز غامق) */
+      --primary-hover: #0a4452;   /* لون التحويم للزر الأساسي */
+      --primary-soft: #e0f0f3;    /* خلفية خفيفة للشارات والحدود */
+      --accent: #177e89;          /* لون ثانوي للتأكيد */
+      --text-main: #102a32;       /* لون النص الرئيسي */
+      --text-muted: #52707a;      /* لون النصوص الثانوية */
+      --border: #cfe0e5;          /* لون الحدود */
+      --paper-bg: #ffffff;        /* خلفية ورقة الطباعة */
+      --paper-shadow: 0 10px 28px rgba(15, 92, 110, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .app-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .app-header p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(16, 42, 50, 0.05);
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 10px 0 6px;
+      color: var(--text-main);
+    }
+
+    textarea, input[type="number"], select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+
+    .stat-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .sheets-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sheet-card {
+      background: var(--paper-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: var(--paper-shadow);
+    }
+
+    .sheet-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .sheet-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px dashed var(--accent);
+      min-height: 250px;
+      background: var(--paper-bg);
+    }
+
+    .half-page {
+      padding: 16px;
+      overflow: hidden;
+      position: relative;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .half-page:first-child {
+      border-left: 1px dashed var(--accent);
+    }
+
+    .page-num {
+      position: absolute;
+      bottom: 6px;
+      left: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .guide-box {
+      margin-top: 16px;
+      background: var(--bg-subtle);
+      border-right: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* إعدادات الطباعة المقسمة (الجزء الأول / الثاني) */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .app-header, .panel:first-child, .tabs, .stats, .guide-box, .sheet-meta {
+        display: none !important;
+      }
+      .container {
+        display: block;
+        margin: 0;
+        padding: 0;
+        max-width: none;
+      }
+      .panel {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .sheet-card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet-spread {
+        width: 297mm;
+        height: 210mm;
+        border: none;
+      }
+      body.print-mode-front .sheet-card[data-side="back"] {
+        display: none !important;
+      }
+      body.print-mode-back .sheet-card[data-side="front"] {
+        display: none !important;
+      }
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>منظم الكتيّب الذكي (Booklet Maker)</h1>
+      <p>تنسيق عرضي A4، خط 16pt، ترتيب دفتر تلقائي، وطباعة على وجهين</p>
+    </div>
+    <div class="actions">
+      <button class="btn-secondary" onclick="printPart('front')">طباعة الجزء 1 (الأمام)</button>
+      <button class="btn-primary" onclick="printPart('back')">طباعة الجزء 2 (الخلف)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>إعدادات النص والكتيّب</h2>
+      <label for="bookText">النص المراد تحويله إلى كتيّب</label>
+      <textarea id="bookText" placeholder="الصقي النص هنا...">مقدمة في الذكاء الاصطناعي التطبيقي
+التركيز في المشاريع الصغيرة يكون على إخراج نتيجة قابلة للقياس وليس مجرد تجربة عابرة.
+
+1. تحديد المشكلة
+ابدئي بنص واضح أو ملف دراسي قصير، ثم حددي طول كل صفحة بحيث يبقى النص مريحًا للعين.
+
+2. ترتيب الدفتر (Booklet Imposition)
+إكمال عدد الصفحات إلى مضاعفات 4 يضمن عدم اختلال الترتيب بعد الطي والتدبيس.
+
+3. الطباعة على وجهين
+اطبعي الجزء الأول أولًا، ثم اقلبي الأوراق حسب اتجاه الطابعة واطبعي الجزء الثاني.</textarea>
+
+      <div class="row-2">
+        <div>
+          <label for="fontSize">مقاس الخط (pt)</label>
+          <input type="number" id="fontSize" value="16" min="12" max="24" />
+        </div>
+        <div>
+          <label for="charsPerPage">أحرف تقريبية لكل صفحة</label>
+          <input type="number" id="charsPerPage" value="280" min="120" max="700" />
+        </div>
+      </div>
+
+      <label for="flipMode">اتجاه قلب الورق للجزء الثاني</label>
+      <select id="flipMode">
+        <option value="normal">ترتيب قياسي (مناسب لأغلب الطابعات)</option>
+        <option value="reverse">عكس ترتيب الأوراق الخلفية</option>
+      </select>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="renderBooklet()">تحديث الكتيّب</button>
+        <button class="btn-secondary" onclick="clearText()">مسح النص</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button id="tab-all" class="tab-btn active" onclick="switchTab('all')">كل الأوراق</button>
+        <button id="tab-front" class="tab-btn" onclick="switchTab('front')">الجزء 1: الوجه الأمامي</button>
+        <button id="tab-back" class="tab-btn" onclick="switchTab('back')">الجزء 2: الوجه الخلفي</button>
+      </div>
+
+      <div class="stats" id="statsBar"></div>
+      <div class="sheets-preview" id="previewArea"></div>
+
+      <div class="guide-box">
+        <strong>خطوات الطي والتدبيس:</strong> اطبعي «الجزء 1» ← أعيدي الأوراق إلى الدرج بعد قلبها ← اطبعي «الجزء 2» ← اطوي الأوراق من المنتصف ودبّسيها من الوسط.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentTab = 'all';
+
+    function paginateText(text, charsPerPage) {
+      const clean = text.trim();
+      if (!clean) return [''];
+      const paragraphs = clean.split(/\n+/);
+      const pages = [];
+      let current = '';
+
+      for (const p of paragraphs) {
+        const candidate = current ? current + '\n\n' + p : p;
+        if (candidate.length <= charsPerPage) {
+          current = candidate;
+        } else {
+          if (current) pages.push(current);
+          if (p.length <= charsPerPage) {
+            current = p;
+          } else {
+            for (let i = 0; i < p.length; i += charsPerPage) {
+              pages.push(p.slice(i, i + charsPerPage));
+            }
+            current = '';
+          }
+        }
+      }
+      if (current) pages.push(current);
+
+      while (pages.length % 4 !== 0) {
+        pages.push('');
+      }
+      return pages;
+    }
+
+    function buildBookletSheets(pages, reverseBack) {
+      const total = pages.length;
+      const numSheets = total / 4;
+      const sheets = [];
+
+      for (let i = 0; i < numSheets; i++) {
+        const frontLeft = total - 1 - 2 * i;
+        const frontRight = 2 * i;
+        const backLeft = 2 * i + 1;
+        const backRight = total - 2 - 2 * i;
+
+        sheets.push({
+          sheetIndex: i + 1,
+          side: 'front',
+          leftIdx: frontLeft,
+          rightIdx: frontRight
+        });
+
+        sheets.push({
+          sheetIndex: i + 1,
+          side: 'back',
+          leftIdx: backLeft,
+          rightIdx: backRight
+        });
+      }
+
+      if (reverseBack) {
+        const fronts = sheets.filter(s => s.side === 'front');
+        const backs = sheets.filter(s => s.side === 'back').reverse();
+        const interleaved = [];
+        for (let i = 0; i < fronts.length; i++) {
+          interleaved.push(fronts[i], backs[i]);
+        }
+        return interleaved;
+      }
+
+      return sheets;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderBooklet() {
+      const text = document.getElementById('bookText').value;
+      const fontSize = Math.max(12, Math.min(24, Number(document.getElementById('fontSize').value) || 16));
+      const charsPerPage = Math.max(120, Math.min(700, Number(document.getElementById('charsPerPage').value) || 280));
+      const reverseBack = document.getElementById('flipMode').value === 'reverse';
+
+      const pages = paginateText(text, charsPerPage);
+      const sheets = buildBookletSheets(pages, reverseBack);
+      const numSheets = pages.length / 4;
+
+      document.getElementById('statsBar').innerHTML = `
+        <span class="stat-pill">إجمالي الصفحات (مضاعف 4): ${pages.length}</span>
+        <span class="stat-pill">عدد الأوراق الفعلية: ${numSheets}</span>
+        <span class="stat-pill">مقاس الخط: ${fontSize}pt</span>
+      `;
+
+      const area = document.getElementById('previewArea');
+      const filtered = sheets.filter(s => currentTab === 'all' || s.side === currentTab);
+
+      area.innerHTML = filtered.map(sheet => {
+        const label = sheet.side === 'front' ? 'الوجه الأمامي (الجزء 1)' : 'الوجه الخلفي (الجزء 2)';
+        const leftContent = pages[sheet.leftIdx] || '';
+        const rightContent = pages[sheet.rightIdx] || '';
+
+        return `
+          <article class="sheet-card" data-side="${sheet.side}">
+            <div class="sheet-meta">
+              <span>ورقة رقم ${sheet.sheetIndex} — ${label}</span>
+              <span>صفحة ${sheet.leftIdx + 1} | صفحة ${sheet.rightIdx + 1}</span>
+            </div>
+            <div class="sheet-spread" style="font-size: ${fontSize}pt;">
+              <div class="half-page">
+                ${escapeHtml(leftContent)}
+                <span class="page-num">${sheet.leftIdx + 1}</span>
+              </div>
+              <div class="half-page">
+                ${escapeHtml(rightContent)}
+                <span class="page-num">${sheet.rightIdx + 1}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['all', 'front', 'back'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+      });
+      renderBooklet();
+    }
+
+    function printPart(part) {
+      document.body.classList.remove('print-mode-front', 'print-mode-back');
+      document.body.classList.add(part === 'front' ? 'print-mode-front' : 'print-mode-back');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('print-mode-front', 'print-mode-back');
+      }, 500);
+    }
+
+    function clearText() {
+      document.getElementById('bookText').value = '';
+      renderBooklet();
+    }
+
+    renderBooklet();
+  </script>
+</body>
+</html>
